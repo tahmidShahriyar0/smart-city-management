@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Delete Incident - Smart City</title></head>
+<body>
+  <h2>Delete "{{ incident.title }}"?</h2>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'incident_list' %}">Cancel</a>
+  </form>
+</body>
+</html>

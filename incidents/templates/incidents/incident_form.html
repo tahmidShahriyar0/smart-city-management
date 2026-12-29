@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ action }} Incident - Smart City</title></head>
+<body>
+  <h2>{{ action }} Incident</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a href="{% url 'incident_list' %}">Cancel</a>
+  </form>
+</body>
+</html>

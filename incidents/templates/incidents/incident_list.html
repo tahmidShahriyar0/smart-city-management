@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>Incidents - Smart City</title></head>
+<body>
+  <h2>Incidents</h2>
+  <p>
+    Logged in as: <strong>{{ request.user.username }}</strong> |
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit">Log out</button>
+    </form>
+  </p>
+
+  {% if can_add %}
+    <p><a href="{% url 'incident_create' %}">+ Report Incident</a></p>
+  {% endif %}
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Title</th>
+      <th>Ward</th>
+      <th>Status</th>
+      <th>Reported By</th>
+      <th>Actions</th>
+    </tr>
+    {% for inc in incidents %}
+      <tr>
+        <td>{{ inc.title }}</td>
+        <td>{{ inc.ward }}</td>
+        <td>{{ inc.get_status_display }}</td>
+        <td>{{ inc.reported_by|default:"-" }}</td>
+        <td>
+          {% if can_change %}<a href="{% url 'incident_update' inc.pk %}">Edit</a>{% endif %}
+          {% if can_delete %} | <a href="{% url 'incident_delete' inc.pk %}">Delete</a>{% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No incidents yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
